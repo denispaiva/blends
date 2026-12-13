@@ -1,9 +1,10 @@
 # Límite privado del adaptador de progreso de sesiones
 
-Fecha: 2026-12-13. Estado: enmienda de diseño propuesta para aprobación.
-Revisa la localización ejecutable del
+Fecha: 2026-12-13. Estado: enmienda aprobada por el responsable del portfolio
+en la conversación de diseño del 2026-12-13. Revisa la localización ejecutable del
 [diseño de reconciliación](./2026-12-13-session-progress-reconciliation-design.md)
-después de contrastarlo con Cellar `f28018f`. No activa un piloto, no cierra
+después de contrastarlo con Cellar `f28018f`. La aprobación habilita preparar
+los planes documentales y la carta privada; no activa un piloto, no cierra
 gates de Cellar y no autoriza código, datos reales, publicación ni gasto.
 
 ## Decisión propuesta
