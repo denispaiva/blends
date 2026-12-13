@@ -1,0 +1,42 @@
+{
+  "documentType": "synthetic-expected-registration",
+  "fixtureVersion": "1.0.0",
+  "notice": "Conceptual expected result; not a Cellar schema or a real record.",
+  "cellarId": "CELLAR-SYN-001",
+  "submissionId": "SUB-SYN-001",
+  "admissionKey": "CELLAR-SYN-001/SUB-SYN-001",
+  "registrationOperationId": "REGISTER-SYN-001",
+  "appliedBy": "cellar-registrar-syn",
+  "initiativeId": "IDEA-SYN-001",
+  "kind": "idea",
+  "lifecycleState": "registered",
+  "refs": {
+    "source": "source.md",
+    "document": {
+      "path": "idea-r2.md",
+      "revision": "DOC-SYN-002"
+    },
+    "sendAuthorization": {
+      "path": "send-authorization.md",
+      "ref": "AUTH-SYN-001"
+    },
+    "councilReport": {
+      "path": "council-report.md",
+      "revision": "REPORT-SYN-002"
+    },
+    "admissionDecision": {
+      "path": "admission-decision.md",
+      "ref": "DECISION-SYN-001"
+    },
+    "interruptedRegistrationAttempt": {
+      "path": "registration-attempt-1.md",
+      "attemptId": "REGISTER-SYN-001-A1"
+    }
+  },
+  "expectedReplay": {
+    "sameOperation": "return IDEA-SYN-001",
+    "equivalentDecisionReference": "return IDEA-SYN-001",
+    "incompatibleContentForAdmissionKey": "conflict without mutation",
+    "concurrentRegistration": "one initiative identity"
+  }
+}

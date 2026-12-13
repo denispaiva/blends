@@ -69,7 +69,7 @@ Cellar custodia la información y conduce los proyectos graduados; Brix aporta i
 
 La [operación documental de ingreso y registro](docs/idea-intake-operation.md) precisa entradas, salidas, revisiones, permisos, confirmaciones humanas, identidad de operación y recuperación ante interrupciones. Su caso sintético distingue el OK para enviar al consejo de la confirmación posterior para ingresar y exige que un reintento no registre dos iniciativas.
 
-La siguiente validación propuesta es revisar ese contrato contra sus contraejemplos y ensayarlo primero con artefactos sintéticos. Un piloto sobre un Cellar real requiere elegir el consumidor y autorizar por separado datos, presupuesto y efectos. Antes de una adaptación ejecutable también habrá que resolver la compatibilidad de Brix y publicar los contratos de Brix y Cellar; este repositorio no implementa `/idea`, `/council` o una API por documentar la operación.
+El [ensayo sintético](docs/examples/idea-intake/README.md) permite revisar el contrato mediante artefactos con integridad comprobable, una interrupción reanudada y diez contraejemplos, sin llamadas externas ni datos reales. La siguiente decisión material es elegir si corresponde un piloto sobre un Cellar real; eso requiere identificar el consumidor y autorizar por separado datos, presupuesto y efectos. Antes de una adaptación ejecutable también habrá que resolver la compatibilidad de Brix y publicar los contratos de Brix y Cellar; este repositorio no implementa `/idea`, `/council` o una API por documentar la operación.
 
 ## Origen
 

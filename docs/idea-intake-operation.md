@@ -205,3 +205,12 @@ Antes de implementar o declarar compatible una adaptación deben existir:
 
 Hasta entonces, este documento permite revisar el método y ensayarlo con
 artefactos sintéticos; no demuestra una implementación.
+
+## Fixture de aceptación
+
+El [ensayo sintético](examples/idea-intake/README.md) instancia este contrato
+con dos revisiones, un consejo parcial y reanudado, decisión posterior,
+registro esperado y diez contraejemplos. Sus artefactos y hashes permiten
+revisar integridad y trazabilidad sin llamadas externas ni datos reales. Es una
+prueba documental del contrato, no evidencia de una implementación de Brix o
+Cellar.

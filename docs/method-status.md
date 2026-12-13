@@ -1,6 +1,6 @@
 # Estado de las fuentes del método
 
-Fecha de corte: 2026-12-12. Esta página permite distinguir reglas, diseños,
+Fecha de corte: 2026-12-13. Esta página permite distinguir reglas, diseños,
 pilotos, antecedentes e implementaciones. No cambia por sí sola la autoridad de
 una decisión ni convierte documentación en un control ejecutable.
 
@@ -24,7 +24,7 @@ demás.
 | Fuente | Estado | Alcance vigente |
 |---|---|---|
 | [`idea-intake.md`](idea-intake.md) | Regla acordada con detalles de diseño | La propuesta no ingresa hasta el reporte del consejo y la confirmación humana posterior |
-| [`idea-intake-operation.md`](idea-intake-operation.md) | Diseño vigente | Contrato documental, reanudación e idempotencia del primer recorrido; todavía sin API ni comandos implementados |
+| [`idea-intake-operation.md`](idea-intake-operation.md) | Diseño vigente con fixture de aceptación | Contrato documental, reanudación e idempotencia del primer recorrido, ejercitado por un [caso sintético](examples/idea-intake/README.md); todavía sin API ni comandos implementados |
 | [`idea-to-project.md`](idea-to-project.md) | Diseño vigente | Exploración, definición, gate y preparación; no autoriza operar el portfolio actual |
 | [`architecture-and-finops.md`](architecture-and-finops.md) | Regla acordada con detalles de diseño | Arquitectura y FinOps posteriores al ingreso; estimar no autoriza gasto |
 | [`../standards/idea-lifecycle.md`](../standards/idea-lifecycle.md) | Estado mixto declarado por sección | Consolida la regla acordada de preparación y admisión; las etapas posteriores organizan el diseño vigente sin ratificarlo |
