@@ -7,7 +7,7 @@ después de contrastarlo con Cellar `f28018f`. La aprobación habilita preparar
 los planes documentales y la carta privada; no activa un piloto, no cierra
 gates de Cellar y no autoriza código, datos reales, publicación ni gasto.
 
-## Decisión propuesta
+## Decisión aprobada
 
 El método de progreso y su presentación siguen perteneciendo a Blends. Cellar
 conserva su contrato semántico independiente del almacenamiento y su diseño de

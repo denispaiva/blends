@@ -152,8 +152,11 @@ ConflictResolution ────────────────────�
 
 ## Contrato semántico de `SessionReport`
 
-Cellar definirá el esquema ejecutable. El contrato deberá representar, como
-mínimo:
+El diseño original suponía que Cellar definiría un esquema ejecutable para los
+reportes. La [enmienda aprobada](2026-12-13-session-progress-private-adapter-boundary-design.md)
+reemplazó esa hipótesis para este piloto. La representación concreta corresponde
+al adaptador privado de Solera. Los siguientes campos lógicos siguen siendo
+requisitos mínimos del contrato semántico.
 
 | Campo lógico | Regla |
 |---|---|
@@ -415,10 +418,15 @@ su consumo en cero.
 
 ## Decisiones dejadas al plan de implementación
 
+El diseño original encargaba al plan proponer el almacenamiento y el formato
+ejecutable que ofrecería Cellar. La [enmienda aprobada](2026-12-13-session-progress-private-adapter-boundary-design.md)
+reemplazó esa hipótesis. Para este piloto, corresponde a la carta privada de
+Solera proponer el almacenamiento y el formato concretos. La fase inicial se
+limita al modo sombra.
+
 Una vez aprobado este diseño, el plan deberá medir y proponer, sin tratarlos
 como decididos:
 
-- almacenamiento y formato ejecutable que Cellar ofrecerá al piloto;
 - mecanismo concreto con el que Solera observa eventos y publica su snapshot;
 - frecuencia y presupuesto de reconciliación y regeneración;
 - correspondencia inicial con las fuentes operativas vigentes;
