@@ -44,6 +44,7 @@ Para trabajar: leer este documento y [AGENTS.md](AGENTS.md). Consultar después 
 | [idea-lifecycle](standards/idea-lifecycle.md) | Ciclo consolidado desde la preparación previa al registro hasta la graduación y el traspaso a Cellar |
 | [role-matrix](standards/role-matrix.md) | Roles, planificación proporcional y gobierno, con su [esquema](standards/role-matrix.schema.json) y el del [plan de trabajo](standards/work-plan.schema.json), más ejemplos |
 | [security](standards/security.md) y [secrets](standards/secrets.md) | Protección de datos, superficies y secretos |
+| [session-progress-reconciliation](standards/session-progress-reconciliation.md) | Reportes de sesión, reconciliación de progreso, techo de autoridad y vistas derivadas del portfolio |
 | [skills](standards/skills.md) | Cómo entra una skill a la biblioteca |
 | [work-proportionality](standards/work-proportionality.md) | Cuánto rigor corresponde a cada cambio |
 
@@ -56,6 +57,7 @@ Los estándares nombran proyectos y casos del portfolio donde nacieron, como eje
 | Preparación y admisión | [Ingreso de ideas](docs/idea-intake.md) y [operación documental](docs/idea-intake-operation.md): documento, OK de envío, consejo, reporte, confirmación, idempotencia y reanudación; diseño sin comandos nuevos implementados |
 | Exploración y graduación | [Recorrido mínimo](docs/idea-to-project.md), propuesto; conserva decisiones humanas y preparación reanudable |
 | Arquitectura y presupuesto | [Etapa FinOps](docs/architecture-and-finops.md), diseño requerido; estimar no autoriza gasto |
+| Progreso de sesiones | Cellar es responsable del contrato ejecutable y conserva el estado canónico. Solera es el primer consumidor previsto para validar el adaptador |
 | Información que consume | [Cellar](https://github.com/denispaiva/cellar/blob/main/README.md) y su modelo; contratos todavía propuestos |
 | Instrumentos que invoca | [Brix](https://github.com/denispaiva/brix/blob/main/README.md); interfaces objetivo y compatibilidad pendientes de implementación |
 | Autoridad e interfaces compartidas | [Decisiones](https://github.com/denispaiva/vcx/blob/main/docs/decisions/README.md), [interoperabilidad](https://github.com/denispaiva/vcx/blob/main/docs/architecture/interoperability.md) y [matriz](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md) |

@@ -10,6 +10,7 @@ una decisión ni convierte documentación en un control ejecutable.
 |---|---|
 | **Regla acordada** | La conducta fue decidida por la autoridad citada; puede requerir todavía contrato o implementación |
 | **Diseño vigente** | Es la fuente de trabajo actual para desarrollar el contrato, pero sus detalles siguen sujetos a revisión y no prueban ejecución |
+| **Diseño aprobado** | Habilita la planificación. La implementación y la activación de un piloto requieren autorizaciones propias |
 | **Piloto adoptado** | Rige en el consumidor y alcance nombrados; no se generaliza sin revisar los resultados |
 | **Control implementado** | Existe una pieza ejecutable en este repositorio; su garantía se limita a lo que se verificó |
 | **Heredado para conciliar** | Conserva método y precedentes del precursor, pero contiene supuestos, rutas o maquinaria que no se trasladaron |
@@ -33,6 +34,15 @@ La cadena de precedencia para este recorrido es: decisiones de VCX y matriz de
 responsabilidades → estándar consolidado → operación y diseños de etapa. Brix
 es dueño del contrato de capacidades y Cellar, del de datos; Blends no redefine
 sus campos ejecutables.
+
+## Progreso de sesiones
+
+| Fuente | Estado | Alcance vigente |
+|---|---|---|
+| [Estándar de progreso de sesiones](../standards/session-progress-reconciliation.md) (0.1.0) | Regla acordada | Distingue reportes, evidencia, transiciones y aceptación. Una sesión puede llevar el trabajo automáticamente hasta `review` como máximo |
+| [Diseño de reconciliación de progreso](superpowers/specs/2026-12-13-session-progress-reconciliation-design.md) | Diseño aprobado | Base para los contratos de Cellar y el piloto en Solera. La activación del piloto requiere autorización propia. Blends carece de un control ejecutable para este método |
+
+La existencia del estándar no demuestra que una sesión, Cellar o Solera emitan o reconcilien eventos.
 
 ## Estándares heredados y controles reales
 
