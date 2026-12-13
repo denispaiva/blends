@@ -24,8 +24,8 @@ cambiar configuraciones. El razonamiento y los casos límite están en el
 
 - Blends define las reglas del método y la presentación derivada.
 - Cellar publica los contratos versionados y las instantáneas. Cada instancia
-  de Cellar conserva el estado canónico y sus fuentes y comprueba permisos al
-  ejecutar.
+  de Cellar conserva el estado canónico y sus fuentes, declara una única fuente
+  editable por dato y comprueba permisos al ejecutar.
 - Solera es el primer consumidor privado. Sus datos, identidades y bindings
   se conservan en su instancia.
 - La extracción de una capacidad reutilizable a Brix requiere un segundo
@@ -43,22 +43,26 @@ limita al trabajo autorizado.
 
 ## Reconciliación
 
-Cada corrida identifica sus entradas y revisiones, comprueba referencias y
-permisos, deduplica reportes y evalúa dependencias, evidencia contradictoria y
-autoridad antes de producir una transición, un conflicto o un resultado sin
-cambio, con su fundamento. La evidencia se vincula explícitamente al trabajo.
+Cada corrida tiene identidad propia e identifica sus entradas y revisiones. Al
+reintentar la misma corrida se devuelve el resultado existente. La
+reconciliación comprueba referencias y permisos, deduplica reportes y evalúa
+dependencias, evidencia contradictoria y autoridad antes de producir una
+transición, un conflicto o un resultado sin cambio, con su fundamento. La
+evidencia se vincula explícitamente al trabajo.
 La operación de Cellar aplica la transición con una comprobación atómica de la
 revisión esperada o una garantía equivalente.
 
 Reportes sin relación causal explícita y válida son concurrentes aunque sus
-timestamps difieran. Los claims concurrentes pueden coexistir si son
-compatibles. La secuencia de una sesión solo ordena esa sesión.
+timestamps difieran. Se conservan los claims concurrentes y solo permiten una
+transición si son compatibles y las sesiones tenían alcance. La secuencia de
+una sesión solo ordena esa sesión.
 
 Los reportes, la evidencia, las transiciones y las decisiones se ligan a una
-`workRevision`. Una declaración revisada conserva su historial. La evidencia
-sobre otra `workRevision` requiere una equivalencia registrada o una decisión
-explícita de aplicabilidad. Ante la duda, el cambio se trata como material y la
-revisión nueva espera evidencia aplicable.
+`workRevision`. Una declaración revisada conserva su historial. Si el cambio
+es material, los hechos previos siguen ligados a la revisión anterior y la
+nueva requiere evidencia propia. Si el cambio es no material, reutilizar los
+hechos previos requiere una equivalencia registrada o una decisión explícita
+de aplicabilidad. Ante la duda, el cambio se trata como material.
 
 Si un cambio material de `WorkDeclaration` afecta trabajo en `review` o
 `accepted`, la autoridad registra la reapertura del ítem para continuar sobre
@@ -75,7 +79,8 @@ Si un cambio material de `WorkDeclaration` afecta trabajo en `review` o
 | `accepted` | La aceptación y la reapertura posterior a la aceptación requieren una `AcceptanceDecision` de autoridad válida. |
 
 Una sesión puede llevar el trabajo automáticamente, como máximo, a `review`.
-`completed` indica que la sesión cerró su unidad sin pendientes conocidos.
+`completed` es el tipo de reporte de cierre en el que la sesión declara que
+cerró su unidad sin pendientes conocidos.
 El paso a `review` depende de las precondiciones de la tabla. Cuando falta
 alguna, la reconciliación conserva el estado e identifica la precondición
 pendiente. Para proponer un hito compuesto para revisión, sus tareas requeridas
@@ -110,12 +115,17 @@ publicada por Cellar. Muestra hora de corte, fuentes y sus revisiones, cobertura
 con las fuentes o iniciativas ausentes, advertencias (warnings) y conflictos.
 Distingue claims pendientes de evidencia, tareas por estado y bloqueos, e
 hitos en revisión y aceptados. Editar el HTML deja intacto el portfolio.
+La instancia de Cellar consumidora controla la publicación de la vista y la
+mantiene fuera de repositorios públicos.
 
 ## Recuperación
 
 - Si falta el cierre de una sesión, se conserva la evidencia independiente. El
   trabajo activo sin señal reciente muestra una advertencia de frescura y
-  mantiene su estado hasta contar con fundamento para una transición.
+  mantiene su estado hasta contar con fundamento para una transición. El paso
+  del tiempo solo indica falta de señal reciente.
+- La evidencia que llega antes del reporte se conserva y se vincula al trabajo
+  cuando existe una referencia explícita.
 - Ante una carrera, se relee el estado y se reconcilia contra sus nuevas
   revisiones. Un reinicio reanuda desde la identidad y el cursor o las
   revisiones de entrada, sin aplicar dos veces una transición. Al agotar los
@@ -127,8 +137,9 @@ hitos en revisión y aceptados. Editar el HTML deja intacto el portfolio.
 
 La instancia adopta explícitamente una versión del método y otra del contrato
 de Cellar. La activación empieza deshabilitada y la historia previa conserva
-su interpretación. Cualquier migración requiere autorización, correspondencia
-y recuperación verificadas. Si el piloto no mejora la frescura ni reduce la
+su interpretación. Los adaptadores existentes siguen siendo fuentes
+independientes hasta que una migración autorizada verifique la correspondencia
+y la recuperación. Si el piloto no mejora la frescura ni reduce la
 transcripción, se retira el adaptador y se conservan sus eventos como evidencia
 fechada. El estado de Cellar debe poder leerse y recuperarse sin ejecutar
 Blends o Brix.
