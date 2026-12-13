@@ -60,6 +60,10 @@ sobre otra `workRevision` requiere una equivalencia registrada o una decisión
 explícita de aplicabilidad. Ante la duda, el cambio se trata como material y la
 revisión nueva espera evidencia aplicable.
 
+Si un cambio material de `WorkDeclaration` afecta trabajo en `review` o
+`accepted`, la autoridad registra la reapertura del ítem para continuar sobre
+él o crea otro ítem de trabajo, según corresponda.
+
 ## Estados y autoridad
 
 | Estado visible mínimo | Condición de cambio |
