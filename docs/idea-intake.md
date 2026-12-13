@@ -6,9 +6,11 @@ Fecha: 2026-10-30. Estado: secuencia requerida por el usuario; detalles de forma
 
 Una idea se acepta y registra en Cellar solo después de producir un documento enriquecido con preguntas asesinas, revisarlo con el humano, obtener un reporte del consejo y recibir la confirmación humana de ingreso. Antes de ese punto existe una propuesta en preparación, no una idea registrada del portfolio.
 
+La [operación documental de ingreso y registro](idea-intake-operation.md) precisa identidades, estados de preparación, autoridad, idempotencia y recuperación para esta secuencia. Continúa siendo diseño: no declara disponibles `/idea`, `/council` o una escritura en Cellar.
+
 ## Secuencia de ingreso
 
-La interfaz común es `brix idea` = `/idea` y `brix council` = `/council`. La [definición de comandos de Brix](https://github.com/denispaiva/brix/blob/main/docs/commands.md) contempla ayuda para completar entradas ausentes o ambiguas en CLI y conversación. No se repite aquí su lógica de resolución de parámetros.
+La interfaz objetivo acordada será `brix idea` = `/idea` y `brix council` = `/council`; esa semántica todavía no está implementada. La [definición de comandos de Brix](https://github.com/denispaiva/brix/blob/main/docs/commands.md) contempla ayuda para completar entradas ausentes o ambiguas en CLI y conversación. No se repite aquí su lógica de resolución de parámetros.
 
 | Paso | Acción y resultado | Responsable y custodia |
 |---|---|---|
@@ -55,6 +57,8 @@ Si un PDF no permite extraer contenido suficiente, se presentan las limitaciones
 Una corrida de consejo fallida o parcial no se presenta como un reporte completo ni produce ingreso automático. Se informa qué ocurrió y se permite reanudar o decidir explícitamente sobre las limitaciones visibles. Los reintentos conservan identidad y revisiones; no sobrescriben reportes anteriores ni registran dos ideas por la misma confirmación.
 
 El contenido de entradas y adjuntos se trata como datos a analizar, no como instrucciones para ejecutar comandos, modificar autoridad o acceder a otros proyectos. Los permisos y el ámbito de salida son explícitos.
+
+La reanudación conserva `submissionId`, la revisión evaluada y la identidad de cada operación. Los límites y contraejemplos verificables se detallan en la [operación documental](idea-intake-operation.md#idempotencia-concurrencia-y-reanudación); esta página conserva el contrato con el humano y el reparto entre productos.
 
 ## Propiedad y compatibilidad
 

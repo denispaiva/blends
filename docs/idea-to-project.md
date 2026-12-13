@@ -6,6 +6,8 @@ Fecha: 2026-10-30. Estado: propuesta de proceso, basada en el ciclo vigente del 
 
 Blends coordina el tramo de idea: el [ingreso previo](idea-intake.md), la exploración, definición y solicitud de decisión, y la preparación del contexto de proyecto. Después de graduar, Cellar conduce el proyecto bajo el método de Blends, según la [frontera](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md#1-método-y-conducción) derivada de VCX-D029. Cellar conserva la información según su [modelo mínimo](https://github.com/denispaiva/cellar/blob/main/docs/initiative-model.md). El ingreso utiliza la capacidad requerida de Brix para preparar el documento y sus preguntas asesinas; la exploración posterior también puede producir evidencia manual. Esa capacidad de ingreso aún no está implementada en VCX.
 
+El [estándar consolidado del ciclo](../standards/idea-lifecycle.md) fija las compuertas transversales. La [operación documental](idea-intake-operation.md) detalla el primer tramo reanudable; las etapas posteriores de esta página aún necesitan contratos equivalentes antes de una adaptación ejecutable.
+
 El responsable del portfolio conserva la decisión de graduar, diferir o archivar, y asigna el PO del proyecto en esa decisión. No se crean código, entornos, despliegues o gastos como efecto implícito de una graduación. Las reglas generales pertenecen a Blends; los parámetros y aprobaciones particulares, al Cellar afectado.
 
 ## Secuencia

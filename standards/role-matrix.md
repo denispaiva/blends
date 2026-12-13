@@ -3,6 +3,15 @@
 > Cómo se decide, ejecuta, revisa y audita cada superficie de un proyecto sin acoplar la gobernanza a un proveedor o modelo específico.
 > Versión 1.8.0 — 2026-08-04.
 
+## Estado de la fuente
+
+Estándar heredado para conciliación. Sus reglas de autoridad y revisión se
+conservan como método, pero las rutas, validadores, hooks, biblioteca de CI,
+cola, tren, credenciales e instancias que nombra pertenecen al precursor salvo
+que una fuente actual demuestre lo contrario. La
+[matriz compartida de VCX](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md)
+rige la frontera entre Blends, Brix y Cellar; este archivo no la reemplaza.
+
 ## Planificación proporcional al riesgo
 
 Claude y Codex planifican antes de ejecutar, y **cuánto** planifican lo fija
@@ -554,11 +563,18 @@ Las [convenciones completas](conventions.md) fijan la nomenclatura de archivos, 
 
 ### Integración y despliegue
 
-La verificación automática es lo que convierte una invariante declarada en una garantía. Todo repositorio activo consume la biblioteca de workflows del portfolio con versión fijada, y `main` se integra por pull request con CI verde.
+La verificación automática es lo que permite sostener una garantía dentro del
+alcance que el control realmente inspecciona. Cada repositorio declara sus
+controles, versión y estrategia de integración; no se presume una biblioteca
+compartida ni CI verde por adoptar este estándar.
 
-Las verificaciones no usan credenciales: si un check necesita un secreto, es un despliegue disfrazado de verificación. El despliegue es opt-in por proyecto, se dispara a mano y se autentica por identidad federada, nunca por clave almacenada.
+Las verificaciones no reciben credenciales sin una necesidad y autoridad
+explícitas. El despliegue es una operación distinta, con identidad,
+autorización y recuperación propias.
 
-La [estrategia completa](ci-cd.md) define las capas, los gates y cómo la instancia cada stack.
+El [estándar actual](ci-cd.md) registra los controles presentes y separa el
+[antecedente del precursor](ci-cd-precursor.md), donde vivían las capas y la
+biblioteca no trasladadas.
 
 ### Admisión de skills
 
@@ -584,17 +600,13 @@ Reglas transversales:
 
 - Ninguna clave de cuenta de servicio se descarga salvo que no exista alternativa; si se descarga, se documenta su ubicación fuera del repositorio, su rotación y su fecha de baja.
 - El inventario de tooling registra el modo de autenticación, jamás el secreto.
-- Todo repositorio instala el guardia de secretos en sus dos puntos, commit y push (ver invariante 39). La disciplina no sustituye a la verificación automática.
+- Todo repositorio declara qué puntos cubre y qué huecos conserva. La disciplina no sustituye a la verificación automática.
 - Un secreto que llegó a la historia se considera comprometido: se rota, no se borra. Borrarlo del archivo no lo quita de los commits anteriores.
 
-El guardia canónico son dos hooks de este repositorio, ambos activados por `git config core.hooksPath .githooks` y ambos con falla cerrada: sin la herramienta de escaneo instalada, no hay commit ni push.
-
-- `.githooks/pre-commit` escanea el contenido preparado.
-- `.githooks/pre-push` escanea los commits que están por publicarse. Cubre lo que el anterior no alcanza, porque corre en la máquina de quien publica y no en la de quien commitea: commits que otra sesión escribió y esta solo empuja, commits que entraron con `--no-verify`, y ramas anteriores al hook.
-
-Los dos juntos cumplen la invariante 39; ninguno solo. Un repositorio que instale uno y no el otro deja abierto el punto que ese no cubre.
-
-El detalle operativo de los dos está en [`secrets.md`](secrets.md).
+Blends versiona un hook [previo al commit](../.githooks/pre-commit) y un
+workflow remoto de secretos; no versiona un hook previo al push. El
+[estándar actual](secrets.md) delimita esa cobertura y el
+[antecedente](secrets-precursor.md) conserva el diseño anterior de dos hooks.
 
 ### Visibilidad y publicación
 
@@ -830,10 +842,10 @@ No se usa un modelo económico para reducir controles en seguridad, secretos, pe
 36. **Actual con evidencia:** ningún actual positivo se considera reconciliado sin invoice o export verificable.
 37. **Billing con testigo:** ninguna cuenta con proyectos enlazados opera sin budget guardrail de USD 1 y alertas al 50/90/100%, verificable por CLI.
 38. **Publicación por espejo:** ningún repositorio privado se vuelve público; la apertura ocurre por espejo curado, con superficie publicable declarada y aprobación humana.
-39. **Guardia de secretos:** todo repositorio escanea el contenido preparado antes de cada commit y los commits que salen en cada push, y bloquea lo que contenga credenciales; la verificación es automática y falla cerrado en los dos puntos.
+39. **Guardia de secretos:** todo repositorio declara y verifica los puntos donde bloquea credenciales, falla cerrado en los controles que adopta y mantiene visibles los huecos que todavía no cubre; no afirma commit o push protegido sin el control correspondiente.
 40. **Skill admitida es skill evaluada:** ninguna skill llega a estado activo sin procedencia con versión fijada, evidencia de revisión y responsable declarado; se instala primero con el alcance más chico posible.
 41. **Nomenclatura declarada:** archivos, ramas, commits y documentos siguen las convenciones del portfolio; el idioma se elige por audiencia y no por costumbre, y lo mecánico se verifica automáticamente.
-42. **Integración verificada:** todo repositorio activo consume la biblioteca de CI con versión fijada y `main` se integra por pull request con CI verde; las verificaciones no usan credenciales.
+42. **Integración verificada:** todo repositorio activo declara su estrategia y controles versionados, verifica la revisión integrada y no presenta una biblioteca, un gate o un estado verde ausentes como garantía.
 43. **Guard verificado por contraejemplo:** afirmar que una verificación detecta cierta clase de defecto exige buscar mutaciones que la ATRAVIESEN, no confirmar que una mutación elegida la rompe. Una mutación exitosa prueba que el guard detecta ESA, no la clase; quien la elige ya sabe qué cubre su código y tiende a elegir la que pasa el examen. La afirmación se escribe con el alcance que la búsqueda sostiene, y si no se buscó, se dice.
 44. **Recomendación no es autorización:** la recomendación del ejecutor no constituye autorización. Un punto de decisión presentado al PO permanece abierto hasta respuesta explícita; ejecutar la propia recomendación equivale a decidir en nombre del PO, cualquiera sea el mérito técnico. Adoptada 2026-08-23 sobre dos casos fundantes reales — ver `vc/docs/standards/framework-debt.md`, "Incidente 1".
     - **Precisión sobre el alcance (adoptada 2026-08-24):** la autorización de merge es **por PR nombrado**: no se hereda ni se transfiere entre PRs relacionados, aunque uno sea prerequisito, dependencia o consecuencia directa de un PR cuya autorización sí existe. **Un PR creado por instrucción del PO no lleva implícita la autorización de mergearlo.** La cláusula original cubre _"no hay permiso"_ — el ejecutor recomienda y actúa sin respuesta. Esta cubre _"hay permiso, pero no para esto"_: existe una autorización real del PO, para otro objeto, y el hueco es la transferencia de alcance entre objetos relacionados. Caso fundante: `framework-debt.md`, "Incidente 3" (merge del PR #77 inferido por transitividad desde la autorización del #76).

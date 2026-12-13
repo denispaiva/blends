@@ -31,7 +31,7 @@ que verifique que coinciden.
 
 Planificar, documentar, revisar y delegar son costos que se pagan para comprar
 evidencia. Cuando un paso no compra evidencia que alguien vaya a usar, es costo
-puro. La [medición de CI](ci-cd.md) ya encontró la forma exacta de ese
+puro. La [medición histórica de CI](ci-cd-precursor.md) encontró la forma exacta de ese
 desperdicio: «el costo de una entrega no es proporcional al tamaño del cambio,
 sino a la cantidad de veces que se abre una corrida». El proceso alrededor del
 cambio se comporta igual.
@@ -142,7 +142,7 @@ proporcionalidad los alcanza, y ninguna urgencia los suspende:
 
 | Control                                                                               | Dónde vive                                                                                                                                                         |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Guardia de secretos previo al commit y previo al push, fallando cerrado               | [invariante 39](role-matrix.md), [`secrets.md`](secrets.md)                                                                                                    |
+| Los controles de secretos realmente adoptados no se omiten ni debilitan; los huecos se declaran | [invariante 39](role-matrix.md), [`secrets.md`](secrets.md) |
 | Alcance de escritura por rama y excepción declarada                                   | [`conventions.md`](conventions.md#alcance-de-escritura-por-rama), verificado por `check-branch-scope.mjs`; nace de la [regla 2 de paralelismo](role-matrix.md) |
 | Una sesión, un worktree, y el dueño en el nombre                                      | [regla 8 de paralelismo y sus enmiendas](role-matrix.md)                                                                                                         |
 | Sin autoauditoría, gates no renunciables, quien implementa no aprueba                 | [invariantes 2, 9 y 16](role-matrix.md)                                                                                                                          |
@@ -152,11 +152,11 @@ proporcionalidad los alcanza, y ninguna urgencia los suspende:
 | Nada de `rm -rf` con rutas calculadas                                                 | `AGENTS.md` de la raíz (precursor, `AGENTS.md` en `51fbd2a1`)                                                                                                                       |
 | Consultar el modo de escasez antes de la primera operación de sync                    | `github-scarcity.md` (precursor, `vc/docs/standards/github-scarcity.md` en `51fbd2a1`)                                                                                                                       |
 
-Los **dos** hooks de secretos no son redundancia y no se recortan a uno: el
-previo al push tapa tres huecos que el previo al commit no puede alcanzar —
-commits que escribió otra sesión, commits que entraron con `--no-verify`, y ramas
-anteriores a la instalación del hook. No hay un tercer punto: **CI no escanea
-secretos**, y conviene no contarlo como si lo hiciera.
+El precursor usaba dos hooks; ese diseño se conserva como
+[antecedente](secrets-precursor.md). Blends hoy versiona un hook previo al
+commit y un workflow remoto que escanea historia, pero no un hook previo al
+push. Ningún nivel puede omitir esos controles presentes ni presentar el hueco
+local previo al push como cubierto.
 
 ## Modo urgente
 
@@ -347,13 +347,13 @@ El problema **no es que se corrigieran**: dos de esas enmiendas refutan
 afirmaciones equivocadas del propio ítem, y ese registro es exactamente lo que
 hace confiable al documento. El problema es el envase: cada corrección de una
 afirmación en prosa abrió su propia corrida de CI, y
-[la medición de `ci-cd.md`](ci-cd.md) ya dice que el piso se paga **por
+[la medición histórica de CI](ci-cd-precursor.md) dice que el piso se pagaba **por
 corrida**, no por tamaño del cambio — `governance` promedia 9,8 segundos y
 factura un minuto.
 
 **Bajo este estándar** esas ocho enmiendas son `N1` de documentación: enunciado
 en el hilo, sin plan registrado, sin revisión independiente. Y se agrupan en un
-[tren](ci-cd.md) en vez de una corrida cada una. Lo que se recorta es el
+[tren del precursor](ci-cd-precursor.md) en vez de una corrida cada una. Lo que se recorta es el
 envase; el contenido —incluida la constancia de haberse equivocado— se conserva
 entero.
 
@@ -389,6 +389,7 @@ de nombre, no de regla.
   (Ítem 2 (precursor, `vc/docs/standards/framework-debt.md` en `51fbd2a1`)).
 - **No cambia ningún gate mecánico ni ningún invariante.** Cambia cuánto proceso
   humano y de agente los rodea.
-- **No decide cuándo se abre un PR ni cuándo se mergea.** Eso lo siguen
-  gobernando [`ci-cd.md`](ci-cd.md) y
-  `github-scarcity.md` (precursor, `vc/docs/standards/github-scarcity.md` en `51fbd2a1`).
+- **No decide cuándo se abre un PR ni cuándo se mergea.** El consumidor lo
+  declara en su estrategia bajo [`ci-cd.md`](ci-cd.md). La política
+  `github-scarcity.md` del precursor (ruta histórica
+  `vc/docs/standards/github-scarcity.md` en `51fbd2a1`) no está activa aquí.

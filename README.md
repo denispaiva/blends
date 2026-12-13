@@ -30,6 +30,8 @@ Después del ingreso, la [etapa de arquitectura de referencia y FinOps](docs/arc
 
 Desde el 2026-11-10 este repositorio trae también los **estándares del método**, curados desde el precursor (ver [Origen](#origen)). La maquinaria con la que el precursor aplicaba el método (validadores, `verify`, tren, cola y tablero) no viajó: no tenía consumidores fuera de él, y queda en el precursor archivado (VCX-D063).
 
+El [estado de las fuentes del método](docs/method-status.md) distingue reglas acordadas, diseños, pilotos, controles implementados y antecedentes que todavía requieren conciliación. La presencia de una operación en un estándar heredado no demuestra que exista en este repositorio.
+
 Para trabajar: leer este documento y [AGENTS.md](AGENTS.md). Consultar después la [matriz](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md), [interoperabilidad](https://github.com/denispaiva/vcx/blob/main/docs/architecture/interoperability.md) o [decisiones](https://github.com/denispaiva/vcx/blob/main/docs/decisions/README.md), según la tarea. La [procedencia histórica](https://github.com/denispaiva/vcx/blob/main/docs/sources.md) es referencia, no un requisito de instalación.
 
 ## Estándares del método
@@ -39,7 +41,7 @@ Para trabajar: leer este documento y [AGENTS.md](AGENTS.md). Consultar después 
 | [backlog-and-sprint-planning](standards/backlog-and-sprint-planning.md) | Vendimia, antes Orquestador del backlog: cómo el Sprint Planner ordena el sprint según la disponibilidad diaria del PO y la demanda de CI (piloto) |
 | [ci-cd](standards/ci-cd.md) | Cómo se verifica, se integra y se despliega el trabajo |
 | [conventions](standards/conventions.md) | Nombres, escritura, commits, ramas y entornos |
-| [idea-lifecycle](standards/idea-lifecycle.md) | Ciclo de vida de una idea hasta su graduación |
+| [idea-lifecycle](standards/idea-lifecycle.md) | Ciclo consolidado desde la preparación previa al registro hasta la graduación y el traspaso a Cellar |
 | [role-matrix](standards/role-matrix.md) | Roles, planificación proporcional y gobierno, con su [esquema](standards/role-matrix.schema.json) y el del [plan de trabajo](standards/work-plan.schema.json), más ejemplos |
 | [security](standards/security.md) y [secrets](standards/secrets.md) | Protección de datos, superficies y secretos |
 | [skills](standards/skills.md) | Cómo entra una skill a la biblioteca |
@@ -51,7 +53,7 @@ Los estándares nombran proyectos y casos del portfolio donde nacieron, como eje
 
 | Tema | Fuente canónica y situación |
 |---|---|
-| Preparación y admisión | [Ingreso de ideas](docs/idea-intake.md): documento, OK de envío, consejo, reporte y confirmación de ingreso; diseño sin comandos nuevos implementados |
+| Preparación y admisión | [Ingreso de ideas](docs/idea-intake.md) y [operación documental](docs/idea-intake-operation.md): documento, OK de envío, consejo, reporte, confirmación, idempotencia y reanudación; diseño sin comandos nuevos implementados |
 | Exploración y graduación | [Recorrido mínimo](docs/idea-to-project.md), propuesto; conserva decisiones humanas y preparación reanudable |
 | Arquitectura y presupuesto | [Etapa FinOps](docs/architecture-and-finops.md), diseño requerido; estimar no autoriza gasto |
 | Información que consume | [Cellar](https://github.com/denispaiva/cellar/blob/main/README.md) y su modelo; contratos todavía propuestos |
@@ -59,15 +61,15 @@ Los estándares nombran proyectos y casos del portfolio donde nacieron, como eje
 | Autoridad e interfaces compartidas | [Decisiones](https://github.com/denispaiva/vcx/blob/main/docs/decisions/README.md), [interoperabilidad](https://github.com/denispaiva/vcx/blob/main/docs/architecture/interoperability.md) y [matriz](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md) |
 | Trabajo documental de esta etapa | [Plan de curación](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/plans/2026-10-30-blends-cellar-curation.md) y [reporte de ejecución](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/reports/2026-10-30-blends-cellar-curation.md) |
 
-El seguimiento operativo existente permanece en el repositorio de Blends: `vc/framework/.roadmap.json` registra Blends Kernel y la rama `queue` conserva el backlog. Estas son localizaciones de origen, no nuevas dependencias de instalación de VCX. La [correspondencia fechada](https://github.com/denispaiva/vcx/blob/main/docs/architecture/current-system-mapping.md) identifica sus fuentes y límites; no es un monitor actualizado ni autoriza su traslado. La [procedencia](https://github.com/denispaiva/vcx/blob/main/docs/sources.md) conserva las rutas históricas.
+El seguimiento operativo del precursor estaba en `vc/framework/.roadmap.json` y en su rama `queue`; esas piezas no están presentes ni activas en este repositorio. Son localizaciones históricas, no dependencias de instalación ni garantías actuales. La [correspondencia fechada](https://github.com/denispaiva/vcx/blob/main/docs/architecture/current-system-mapping.md) identifica sus fuentes y límites; no es un monitor actualizado ni autoriza su traslado. La [procedencia](https://github.com/denispaiva/vcx/blob/main/docs/sources.md) conserva las rutas históricas.
 
 Cellar custodia la información y conduce los proyectos graduados; Brix aporta instrumentos; Blends define el método y coordina el tramo de idea. Las decisiones de ingreso, presupuesto, excepciones y graduación corresponden al responsable del portfolio; las del proyecto, a su PO. La curación no asigna roles nuevos ni convierte el Kernel existente en un producto distinto.
 
-## Próximo entregable propuesto
+## Entregable actual y siguiente validación
 
-Precisar una operación documental de ingreso y registro sobre el modelo de Cellar: entradas, salidas, revisión evaluada, permisos, confirmaciones humanas y recuperación ante interrupciones. Se considerará aceptable si el caso sintético distingue el OK para enviar al consejo de la confirmación posterior para ingresar, conserva las fuentes y revisiones y explica cómo reanudar sin registrar dos iniciativas.
+La [operación documental de ingreso y registro](docs/idea-intake-operation.md) precisa entradas, salidas, revisiones, permisos, confirmaciones humanas, identidad de operación y recuperación ante interrupciones. Su caso sintético distingue el OK para enviar al consejo de la confirmación posterior para ingresar y exige que un reintento no registre dos iniciativas.
 
-Ese entregable requiere un alcance posterior y no implementa `/idea`, `/council` o una API. Antes de una adaptación ejecutable habrá que resolver la compatibilidad de Brix y la conciliación con el Kernel aprobado, manteniendo sus decisiones en el registro compartido. La pertenencia del seguimiento de este producto a un Cellar real continúa pendiente.
+La siguiente validación propuesta es revisar ese contrato contra sus contraejemplos y ensayarlo primero con artefactos sintéticos. Un piloto sobre un Cellar real requiere elegir el consumidor y autorizar por separado datos, presupuesto y efectos. Antes de una adaptación ejecutable también habrá que resolver la compatibilidad de Brix y publicar los contratos de Brix y Cellar; este repositorio no implementa `/idea`, `/council` o una API por documentar la operación.
 
 ## Origen
 

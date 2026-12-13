@@ -49,7 +49,7 @@ declarada— se verifica en una máquina. Lo que exige entender qué hace el có
 —si esa validación cubre el caso, si ese motivo es razonable— queda para la
 revisión, que es donde debe estar.
 
-Y una regla de reparto heredada de [`ci-cd.md`](ci-cd.md): **si un check se
+Y una regla de reparto heredada del [CI del precursor](ci-cd-precursor.md): **si un check se
 puede escribir, se escribe**. Agregar un párrafo a este estándar sin agregar su
 verificación es documentar un deseo — que es exactamente lo que le pasó al
 encabezado "Seguridad y privacidad" de
@@ -411,7 +411,7 @@ mensaje de error de cada check debe decirlo en esos términos.
 
 ## La capa que no puede verificar nada
 
-Regla heredada de [`ci-cd.md`](ci-cd.md), que el pipeline aprendió tres veces
+Regla heredada del [CI del precursor](ci-cd-precursor.md), que aquel pipeline aprendió tres veces
 por las malas: **una capa de verificación que no puede verificar nada falla, no
 pasa.**
 
