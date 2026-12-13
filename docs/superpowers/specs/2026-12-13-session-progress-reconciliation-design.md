@@ -7,6 +7,15 @@ no implementa contratos, automatizaciones ni escrituras sobre el portfolio. La
 aprobación del diseño habilita planificar; la implementación y la carta del
 piloto conservan sus autorizaciones propias.
 
+> **Enmienda de localización ejecutable.** La [enmienda aprobada](2026-12-13-session-progress-private-adapter-boundary-design.md)
+> conserva el vocabulario, el techo automático en `review` y las reglas de
+> conflictos, recuperación y presentación. Para este piloto, reemplaza la
+> suposición del diseño original de que Cellar publicaría un contrato de
+> eventos, un JSON Schema o un validador. Las referencias a esos entregables
+> en el diseño registran la hipótesis original. La primera adaptación se
+> prepara en el ámbito privado de Solera. La enmienda no cierra gates ni
+> autoriza la implementación o la activación del piloto.
+
 ## Decisión de autoridad ya tomada
 
 El responsable del portfolio confirmó en la conversación de diseño del
