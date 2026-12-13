@@ -1,5 +1,10 @@
 # Session Progress Solera Pilot Implementation Plan
 
+> **SUPERSEDED — DO NOT EXECUTE.** La dependencia de un contrato Cellar
+> `1.0.0`, comentarios firmados y arquitectura ejecutable quedó reemplazada por
+> la [enmienda aprobada](../specs/2026-12-13-session-progress-private-adapter-boundary-design.md).
+> El sucesor es una carta privada sin código; véase el [plan de reconciliación](2026-12-13-session-progress-boundary-reconciliation.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Implementar en Solera un adaptador privado que reciba reportes de sesión, observe evidencia, reconcilie progreso y regenere un tablero de solo lectura sin permitir aceptación automática.

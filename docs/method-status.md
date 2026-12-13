@@ -40,7 +40,8 @@ sus campos ejecutables.
 | Fuente | Estado | Alcance vigente |
 |---|---|---|
 | [Estándar de progreso de sesiones](../standards/session-progress-reconciliation.md) (0.1.0) | Regla acordada | Distingue reportes, evidencia, transiciones y aceptación. Una sesión puede llevar el trabajo automáticamente hasta `review` como máximo |
-| [Diseño de reconciliación de progreso](superpowers/specs/2026-12-13-session-progress-reconciliation-design.md) | Diseño aprobado | Base para los contratos de Cellar y el piloto en Solera. La activación del piloto requiere autorización propia. Blends carece de un control ejecutable para este método |
+| [Diseño de reconciliación de progreso](superpowers/specs/2026-12-13-session-progress-reconciliation-design.md) | Diseño aprobado | Documenta el razonamiento y los casos límite del método. La enmienda conserva su semántica y reemplaza su localización ejecutable |
+| [Enmienda de localización ejecutable](superpowers/specs/2026-12-13-session-progress-private-adapter-boundary-design.md) | Diseño aprobado | Habilita preparar el charter privado de Solera. Cellar no recibe código. Los gates siguen abiertos y no hay piloto activo ni control ejecutable |
 
 La existencia del estándar no demuestra que una sesión, Cellar o Solera emitan o reconcilien eventos.
 
