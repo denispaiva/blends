@@ -1,9 +1,11 @@
 # Reportes de sesión y reconciliación de progreso
 
-Fecha: 2026-12-13. Estado: diseño propuesto para aprobación. Consumidor inicial
-identificado: Solera, instancia privada de Cellar. Este documento define método
-y fronteras; no implementa contratos, automatizaciones ni escrituras sobre el
-portfolio.
+Fecha: 2026-12-13. Estado: diseño aprobado por el responsable del portfolio en
+la conversación de diseño del 2026-12-13. Consumidor inicial identificado:
+Solera, instancia privada de Cellar. Este documento define método y fronteras;
+no implementa contratos, automatizaciones ni escrituras sobre el portfolio. La
+aprobación del diseño habilita planificar; la implementación y la carta del
+piloto conservan sus autorizaciones propias.
 
 ## Decisión de autoridad ya tomada
 
@@ -14,8 +16,9 @@ una tarea o hito. La aceptación requiere una decisión humana resoluble o una
 compuerta que esa autoridad haya aprobado previamente para el tipo de trabajo,
 la revisión y el alcance correspondientes.
 
-Esta decisión fija el techo de automatización. No aprueba todavía este diseño
-ni autoriza su implementación.
+Esta decisión fijó el techo de automatización. La aprobación posterior del
+diseño completo, registrada arriba, no autoriza por sí sola su implementación
+ni la activación del piloto.
 
 ## Intención
 
