@@ -1,5 +1,10 @@
 # Session Progress Cellar Contract Implementation Plan
 
+> **SUPERSEDED — DO NOT EXECUTE.** Cellar `f28018f` seleccionó contratos
+> semánticos independientes del almacenamiento y bloqueó schema, CLI, protocolo
+> y backend hasta resolver sus gates. La [enmienda aprobada](../specs/2026-12-13-session-progress-private-adapter-boundary-design.md)
+> reemplaza la suposición ejecutable de este plan; véase el [plan de reconciliación](2026-12-13-session-progress-boundary-reconciliation.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Publicar en Cellar un contrato portable y verificable para eventos de progreso e instantáneas reconciliadas, sin elegir el almacenamiento de las instancias.
