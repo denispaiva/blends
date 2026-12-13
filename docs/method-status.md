@@ -10,6 +10,7 @@ una decisión ni convierte documentación en un control ejecutable.
 |---|---|
 | **Regla acordada** | La conducta fue decidida por la autoridad citada; puede requerir todavía contrato o implementación |
 | **Diseño vigente** | Es la fuente de trabajo actual para desarrollar el contrato, pero sus detalles siguen sujetos a revisión y no prueban ejecución |
+| **Diseño aprobado** | Habilita la planificación. La implementación y la activación de un piloto requieren autorizaciones propias |
 | **Piloto adoptado** | Rige en el consumidor y alcance nombrados; no se generaliza sin revisar los resultados |
 | **Control implementado** | Existe una pieza ejecutable en este repositorio; su garantía se limita a lo que se verificó |
 | **Heredado para conciliar** | Conserva método y precedentes del precursor, pero contiene supuestos, rutas o maquinaria que no se trasladaron |

@@ -54,8 +54,8 @@ revisión esperada o una garantía equivalente.
 
 Reportes sin relación causal explícita y válida son concurrentes aunque sus
 timestamps difieran. Se conservan los claims concurrentes y solo permiten una
-transición si son compatibles y las sesiones tenían alcance. La secuencia de
-una sesión solo ordena esa sesión.
+transición si cumplen los [criterios de compatibilidad del diseño](../docs/superpowers/specs/2026-12-13-session-progress-reconciliation-design.md#identidad-idempotencia-y-correcciones)
+y las sesiones tenían alcance. La secuencia de una sesión solo ordena esa sesión.
 
 Los reportes, la evidencia, las transiciones y las decisiones se ligan a una
 `workRevision`. Una declaración revisada conserva su historial. Si el cambio

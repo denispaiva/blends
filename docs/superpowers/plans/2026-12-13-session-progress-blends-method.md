@@ -78,10 +78,10 @@ Run:
 ```bash
 grep -F 'Cellar' standards/session-progress-reconciliation.md | grep -F 'canónic'
 grep -F 'Solera' standards/session-progress-reconciliation.md | grep -F 'privad'
-! grep -E '(projectNumber|sessionActor|denispaiva/solera-|ACTIONS_OVERAGE|tintum-bot)' standards/session-progress-reconciliation.md
+! grep -E '(projectNumber|sessionActor|reportActors|acceptanceActors|[[:alnum:]_-]+-bot|ACTIONS_OVERAGE)' standards/session-progress-reconciliation.md
 ```
 
-Expected: las dos búsquedas positivas encuentran la frontera y la búsqueda negativa devuelve exit `0`.
+Expected: las dos búsquedas positivas encuentran la frontera y la búsqueda negativa devuelve exit `0`. Las comprobaciones con identidades concretas quedan en la instancia privada.
 
 - [ ] **Step 4: Commit**
 

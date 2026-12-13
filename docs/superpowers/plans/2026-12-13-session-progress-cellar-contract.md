@@ -6,7 +6,7 @@
 
 **Architecture:** Cellar expone JSON Schema Draft 2020-12 para eventos e instantáneas, acompañado por un validador de conformidad y fixtures sintéticos. El contrato representa hechos y autoridad; no implementa el reconciliador, que permanece en el primer adaptador de Solera hasta demostrar un segundo consumidor.
 
-**Tech Stack:** Node.js 24, ECMAScript modules, JSON Schema Draft 2020-12, Ajv 8, `node:test`, Markdown y Git.
+**Tech Stack:** Node.js 24, ECMAScript modules, JSON Schema Draft 2020-12, Ajv 8, `node:test`, Markdown, Git y GitHub CLI (`gh`) para verificar la integración.
 
 **Spec:** `docs/superpowers/specs/2026-12-13-session-progress-reconciliation-design.md` en Blends; ejecutar este plan en un workspace de `denispaiva/cellar` después de integrar el plan de método de Blends.
 
@@ -179,16 +179,16 @@ git commit -m "feat: define contrato de eventos de progreso"
 La instantánea válida debe exigir:
 
 - `schemaVersion`, `snapshotId`, `generatedAt`, `cutoffAt` y `reconcilerRevision`;
-- `sourceRevisions` no vacío;
+- `sourceRevisions` con las revisiones comprobadas, no vacío salvo en un primer corte parcial sin fuentes legibles;
 - `coverage` con `status: complete|partial` y `unavailableSources`;
 - `items` con `workItemRef`, `workRevision`, `state`, `disputed`, `basisRefs`, claims pendientes, warnings y conflictos;
 - `milestones` con `milestoneRef`, `workRevision`, `requiredWorkItemRefs`, `state`, `disputed`, `basisRefs` y decisión de aceptación cuando corresponda;
 - estados `planned|active|blocked|review|accepted`;
 - `accepted` acompañado por `acceptanceDecisionRef`;
-- `partial` acompañado por al menos una fuente ausente y `lastSuccessfulSnapshotRef`;
+- `partial` con al menos una fuente ausente y el campo obligatorio `lastSuccessfulSnapshotRef`. Si existe un corte completo, usar su referencia no vacía y conservar sus estados sin transiciones nuevas. Si nunca hubo uno, exigir `lastSuccessfulSnapshotRef: null`, `items: []` y `milestones: []`. Ningún parcial habilita transiciones;
 - `complete` con `unavailableSources` vacío.
 
-Agregar contraejemplos para `accepted` sin decisión, hito en `review` con un work item requerido fuera de `review|accepted`, hito `accepted` sin decisión propia, snapshot parcial presentado como completo, conflicto abierto con `disputed: false` y referencia fuente vacía.
+Probar el primer parcial válido sin revisiones legibles y el parcial posterior con referencia al último éxito. Rechazar el campo omitido en un parcial, una referencia vacía y estados inventados con referencia nula. La instancia comprueba si existe un corte anterior. Agregar contraejemplos para `accepted` sin decisión, hito en `review` con un work item requerido fuera de `review|accepted`, hito `accepted` sin decisión propia, snapshot parcial presentado como completo, conflicto abierto con `disputed: false` y referencia fuente vacía.
 
 - [ ] **Step 2: Implementar `snapshot.schema.json` y pasar las pruebas**
 
@@ -236,7 +236,7 @@ git commit -m "test: prueba snapshot reconciliado de Cellar"
 
 **Interfaces:**
 - Consumes: contratos y caso sintético de Tasks 1–3.
-- Produces: entrada pública estable y el SHA que el adaptador de Solera fijará como procedencia.
+- Produces: entrada pública estable, `CELLAR_SHA` integrado en la rama predeterminada y SHA-256 de los tres archivos que consumirá Solera.
 
 - [ ] **Step 1: Enlazar el contrato desde Cellar**
 
@@ -246,7 +246,17 @@ Agregar al README raíz una sección de contratos implementados que enlace `cont
 
 En el README del contrato, agregar cómo una instancia declara la versión adoptada, cómo fija la revisión Git de Cellar, cómo conserva eventos desconocidos sin aplicarlos y cómo migra solo mediante una decisión explícita. Prohibir que actualizar Cellar reinterprete historia de una instancia.
 
-- [ ] **Step 3: Ejecutar verificación final**
+- [ ] **Step 3: Confirmar la documentación**
+
+```bash
+git add README.md contracts/session-progress/v1/README.md
+git diff --cached --check
+git diff --cached
+.githooks/pre-commit
+git commit -m "docs: publica adopción del contrato de progreso"
+```
+
+- [ ] **Step 4: Verificar la rama candidata**
 
 Run:
 
@@ -254,23 +264,39 @@ Run:
 npm ci
 npm run test:session-progress
 git diff origin/main...HEAD --check
-.githooks/pre-commit
 git status --short
-```
-
-Expected: todas las pruebas pasan, diff limpio, `no leaks found` y árbol sin cambios pendientes.
-
-- [ ] **Step 4: Registrar la revisión consumible**
-
-Run:
-
-```bash
+test -z "$(git status --porcelain)"
 git rev-parse HEAD
-git show --check --stat --oneline HEAD
 ```
 
-Expected: SHA completo y commit sin errores. Ese SHA, después de mergear el PR de Cellar, es la única entrada variable que consume el plan de Solera; no se sustituye por `main` mutable.
+Expected: el índice del paso anterior pasó la guardia de secretos, todas las pruebas pasan y el árbol está limpio. Registrar el SHA candidato para revisión.
 
 - [ ] **Step 5: Entregar para revisión independiente**
 
-La revisión intenta romper autoridad, límites de tamaño, timestamps, claves desconocidas, referencias inexistentes, snapshot parcial y replay. No iniciar la adaptación de Solera hasta resolver hallazgos bloqueantes y contar con la revisión Cellar integrada.
+La revisión intenta romper autoridad, límites de tamaño, timestamps, claves desconocidas, referencias inexistentes, snapshot parcial y replay. Resolver hallazgos bloqueantes y repetir la verificación sobre el candidato final. La integración requiere autorización propia.
+
+- [ ] **Step 6: Verificar la revisión integrada antes de entregarla a Solera**
+
+Tras la integración, usar el número del PR en `CELLAR_PR` y el SHA completo revisado en `REVIEWED_SHA`. Consultar el resultado de la integración, incluido un squash merge, y verificar su pertenencia a la rama predeterminada y el contenido exacto de los tres archivos.
+
+```bash
+set -euo pipefail
+repo=denispaiva/cellar
+default_branch=$(gh api "repos/$repo" --jq '.default_branch')
+pr="repos/$repo/pulls/${CELLAR_PR:?}"
+test "$(gh api "$pr" --jq '.base.ref')" = "$default_branch"
+test "$(gh api "$pr" --jq '.head.sha')" = "${REVIEWED_SHA:?}"
+CELLAR_SHA=$(gh api "$pr" --jq 'select(.merged == true) | .merge_commit_sha')
+printf '%s\n' "$CELLAR_SHA" | grep -Ex '[0-9a-f]{40}'
+git fetch origin "refs/heads/$default_branch"
+git merge-base --is-ancestor "$CELLAR_SHA" FETCH_HEAD
+for file in contracts/session-progress/v1/{event,snapshot}.schema.json tools/session-progress/load-contract.mjs; do
+  git cat-file -e "$CELLAR_SHA:$file"
+  git diff --exit-code "$REVIEWED_SHA" "$CELLAR_SHA" -- "$file"
+  printf '%s ' "$file"
+  git show "$CELLAR_SHA:$file" | shasum -a 256
+done
+printf 'CELLAR_SHA=%s\n' "$CELLAR_SHA"
+```
+
+Expected: solo si todas las comprobaciones pasan, entregar el SHA integrado y los tres hashes a Solera. Una diferencia exige revisar los archivos integrados antes de continuar. Ni la punta de la rama candidata ni una rama mutable sirven como procedencia.
