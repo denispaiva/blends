@@ -71,6 +71,8 @@ La [operación documental de ingreso y registro](docs/idea-intake-operation.md) 
 
 El [ensayo sintético](docs/examples/idea-intake/README.md) permite revisar el contrato mediante artefactos con integridad comprobable, una interrupción reanudada y diez contraejemplos, sin llamadas externas ni datos reales. La siguiente decisión material es elegir si corresponde un piloto sobre un Cellar real; eso requiere identificar el consumidor y autorizar por separado datos, presupuesto y efectos. Antes de una adaptación ejecutable también habrá que resolver la compatibilidad de Brix y publicar los contratos de Brix y Cellar; este repositorio no implementa `/idea`, `/council` o una API por documentar la operación.
 
+La [carta propuesta para el primer piloto real](docs/idea-intake-solera-pilot.md) identifica a Solera como consumidor y acota la primera fase a preparación manual hasta `review_ready`, sin consejo, ingreso ni registro. Los datos y la carta concreta de la candidata permanecen en la instancia privada; activar esa fase requiere otra decisión sobre revisión, fuentes, almacenamiento, retención y límites.
+
 ## Origen
 
 Este repositorio nació el 2026-11-10 con **historia nueva** (VCX-D032, opción B'). El historial de los estándares en el precursor contenía identificadores de infraestructura e importes de una instancia privada, y filtrarlo por ruta los habría publicado. La procedencia es `denispaiva/blends-precursor` (privado y archivado) en `51fbd2a1`, para `standards/`, y `denispaiva/vcx` en `blends/`, para el resto. Los enlaces a archivos que no viajaron quedaron como texto con su ruta de origen.
